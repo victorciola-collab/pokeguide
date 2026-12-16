@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "enum": [
+        1
+      ]
+    },
+    "games": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "available",
+              "planned"
+            ]
+          },
+          "accentColor": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "contentStatus": {
+            "enum": [
+              "demo",
+              "complete"
+            ]
+          },
+          "guidePath": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^\\./guides/[a-z0-9-]+/guide\\.json$"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "status",
+          "accentColor"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "games"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,293 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "enum": [
+        1
+      ]
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "theme": {
+          "enum": [
+            "dark",
+            "light"
+          ]
+        },
+        "safe": {
+          "type": "boolean"
+        },
+        "port": {
+          "enum": [
+            "gba",
+            "0.5.0",
+            "0.6.0",
+            "other"
+          ]
+        }
+      },
+      "required": [
+        "theme",
+        "safe"
+      ],
+      "additionalProperties": false
+    },
+    "lastGame": {
+      "type": "string"
+    },
+    "games": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "gameId": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "currentStepId": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "completed": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z0-9-]+$"
+            },
+            "minItems": 0
+          },
+          "visited": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z0-9-]+$"
+            },
+            "minItems": 0
+          },
+          "revealed": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z0-9-]+$"
+            },
+            "minItems": 0
+          },
+          "expanded": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z0-9-]+$"
+            },
+            "minItems": 0
+          },
+          "position": {
+            "type": "object",
+            "properties": {
+              "anchor": {
+                "type": "string"
+              },
+              "offset": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "anchor",
+              "offset",
+              "y"
+            ],
+            "additionalProperties": false
+          },
+          "collapsed": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z0-9-]+$"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "gameId",
+          "currentStepId",
+          "completed",
+          "visited",
+          "revealed",
+          "expanded",
+          "position"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "rosters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "game": {
+            "type": "string"
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "uid": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9-]{36}$"
+                },
+                "species": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "nickname": {
+                  "type": "string"
+                },
+                "level": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "ability": {
+                  "type": "string"
+                },
+                "nature": {
+                  "type": "string"
+                },
+                "item": {
+                  "type": "string"
+                },
+                "moves": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "minItems": 0
+                },
+                "reserve": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "uid",
+                "species",
+                "nickname",
+                "level",
+                "ability",
+                "nature",
+                "item",
+                "moves",
+                "reserve"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "game",
+          "members"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "books": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "game": {
+            "enum": [
+              "emerald",
+              "platinum",
+              "firered",
+              "heartgold",
+              "black",
+              "black2",
+              "x",
+              "omegaruby",
+              "ultrasun"
+            ]
+          },
+          "favorites": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "species",
+                    "step",
+                    "place",
+                    "item",
+                    "move"
+                  ]
+                },
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "id",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "key",
+                "text"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "game",
+          "favorites",
+          "notes"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "settings",
+    "lastGame",
+    "games"
+  ],
+  "additionalProperties": false
+}

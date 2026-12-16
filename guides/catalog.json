@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "games": [
+    {
+      "id": "emerald",
+      "title": "Pokémon Emerald",
+      "status": "available",
+      "accentColor": "#34d399",
+      "contentStatus": "complete",
+      "guidePath": "./guides/emerald/guide.json"
+    },
+    {
+      "id": "firered",
+      "title": "Pokémon FireRed",
+      "status": "planned",
+      "accentColor": "#ff7357"
+    },
+    {
+      "id": "platinum",
+      "title": "Pokémon Platinum",
+      "status": "available",
+      "accentColor": "#b5c1d8",
+      "contentStatus": "complete",
+      "guidePath": "./guides/platinum/guide.json"
+    },
+    {
+      "id": "heartgold",
+      "title": "Pokémon HeartGold",
+      "status": "planned",
+      "accentColor": "#ffca54"
+    },
+    {
+      "id": "black",
+      "title": "Pokémon Black",
+      "status": "planned",
+      "accentColor": "#918ca8"
+    },
+    {
+      "id": "black2",
+      "title": "Pokémon Black 2",
+      "status": "planned",
+      "accentColor": "#519dfd"
+    },
+    {
+      "id": "x",
+      "title": "Pokémon X",
+      "status": "planned",
+      "accentColor": "#4dd1ff"
+    },
+    {
+      "id": "omegaruby",
+      "title": "Pokémon Omega Ruby",
+      "status": "planned",
+      "accentColor": "#ff4563"
+    },
+    {
+      "id": "ultrasun",
+      "title": "Pokémon Ultra Sun",
+      "status": "planned",
+      "accentColor": "#ffa93d"
+    }
+  ]
+}

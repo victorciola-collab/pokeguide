@@ -1,0 +1,481 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "enum": [
+        1
+      ]
+    },
+    "gameId": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "language": {
+      "enum": [
+        "pt-BR"
+      ]
+    },
+    "contentVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^https://[^\\s]+$"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "url"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "category": {
+            "enum": [
+              "campaign",
+              "optional",
+              "postgame",
+              "legendary",
+              "port"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^[a-z0-9-]+$"
+                },
+                "location": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "type": {
+                      "enum": [
+                        "city",
+                        "route",
+                        "area",
+                        "gym"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "type"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": {
+                  "type": "string"
+                },
+                "objectives": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9-]+$"
+                      },
+                      "summary": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "details": {
+                        "type": "string"
+                      },
+                      "notes": {
+                        "type": "string"
+                      },
+                      "required": {
+                        "type": "boolean"
+                      },
+                      "portNotes": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "portId": {
+                              "type": "string",
+                              "minLength": 1,
+                              "pattern": "^[a-z0-9-]+$"
+                            },
+                            "versions": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "minItems": 0
+                            },
+                            "text": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "spoiler": {
+                              "type": "boolean"
+                            },
+                            "references": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "minLength": 1,
+                                "pattern": "^[a-z0-9-]+$"
+                              },
+                              "minItems": 0
+                            }
+                          },
+                          "required": [
+                            "portId",
+                            "versions",
+                            "text",
+                            "spoiler",
+                            "references"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "minItems": 0
+                      },
+                      "references": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "pattern": "^[a-z0-9-]+$"
+                        },
+                        "minItems": 0
+                      },
+                      "spoiler": {
+                        "type": "boolean"
+                      },
+                      "images": {
+                        "$ref": "#/$defs/media"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "summary",
+                      "required"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "objectiveId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9-]+$"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "objectiveId"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 0
+                },
+                "gym": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "leader": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "badge": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "type": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "leader",
+                        "badge",
+                        "type"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "portNotes": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "portId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9-]+$"
+                      },
+                      "versions": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "minItems": 0
+                      },
+                      "text": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "spoiler": {
+                        "type": "boolean"
+                      },
+                      "references": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "pattern": "^[a-z0-9-]+$"
+                        },
+                        "minItems": 0
+                      }
+                    },
+                    "required": [
+                      "portId",
+                      "versions",
+                      "text",
+                      "spoiler",
+                      "references"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 0
+                },
+                "spoilers": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 0
+                },
+                "images": {
+                  "$ref": "#/$defs/media"
+                },
+                "encounters": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "battles": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "boss": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "specialty": {
+                        "type": "string"
+                      },
+                      "members": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "strategy": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "boss",
+                      "specialty",
+                      "members",
+                      "strategy"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "location",
+                "description",
+                "objectives",
+                "items",
+                "gym",
+                "portNotes",
+                "spoilers"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "id",
+          "category",
+          "title",
+          "steps"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "gameId",
+    "language",
+    "contentVersion",
+    "references",
+    "chapters"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "media": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "kind": {
+            "enum": [
+              "screenshot",
+              "city-map",
+              "route-map",
+              "cave-map",
+              "pokemon-sprite",
+              "character-sprite",
+              "item-icon",
+              "landmark",
+              "path",
+              "diagram"
+            ]
+          },
+          "src": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^guides/[a-z0-9-]+/media/[a-z0-9-]+\\.(svg|png|webp|jpg|jpeg|avif)$"
+          },
+          "alt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "caption": {
+            "type": "string",
+            "minLength": 1
+          },
+          "author": {
+            "type": "string",
+            "minLength": 1
+          },
+          "license": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z0-9-]+$"
+            },
+            "minItems": 1
+          },
+          "spoiler": {
+            "type": "boolean"
+          },
+          "pixelated": {
+            "type": "boolean"
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "src",
+          "alt",
+          "author",
+          "license",
+          "sources",
+          "spoiler",
+          "width",
+          "height"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}
