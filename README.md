@@ -1,4 +1,4 @@
-# PokéGuide 1.1.0
+# PokéGuide 1.2.1
 
 [English](README.en.md) · [Contribuir](CONTRIBUTING.md) · [Licenças](LICENSING.md)
 
@@ -11,20 +11,20 @@ Um guia independente em português brasileiro para acompanhar Pokémon Emerald e
 ## Como usar
 
 1. Abra o aplicativo pelo endereço HTTPS do projeto. Na biblioteca, escolha Emerald ou Platinum. Para continuar uma partida, toque em **Estou aqui**. A confirmação permite concluir os objetivos obrigatórios anteriores. Os opcionais permanecem como estão.
-2. Marque os objetivos da etapa. Você pode reabrir os detalhes e ampliar diagramas. A proteção contra spoilers começa ligada. Pesquisas e revelações manuais podem mostrar locais futuros.
-3. Em **Ferramentas → Favoritos e notas**, acesse etapas e locais marcados, notas e itens salvos. Em **Ferramentas**, compare tipos nas gerações I a IX, calcule fraquezas simples ou duplas e consulte as orientações para Emerald3DS Beta 0.6.0.
+2. Use **Concluir e avançar** ou navegue sem marcar. Os opcionais são independentes. Pesquise no **Índice** mesmo offline. A leitura começa livre, inclusive após migrar de versões que não registravam a escolha explícita. **Ocultar spoilers** protege etapas futuras. A escolha fica salva.
+3. Em **Ferramentas → Favoritos e notas**, acesse etapas e locais marcados, notas e itens salvos. Em **Ferramentas**, compare tipos nas gerações I a IX, combine tipos na própria tabela e consulte as orientações para Emerald3DS Beta 0.6.0.
 
-As duas campanhas somam 128 etapas e 18 diagramas. Pós-jogo e missões opcionais de lendários ficam fora do percentual. A calculadora considera tipos, sem simular habilidades ou clima. Os pacotes da Pokédex são opcionais.
+As duas campanhas somam 128 etapas e 26 diagramas. Pós-jogo e missões opcionais de lendários ficam fora do percentual. A calculadora considera tipos, sem simular habilidades ou clima. Os pacotes da Pokédex são opcionais. Na ficha da equipe, ajuste nível, Nature e Ability e confirme a evolução quando ocorrer no jogo. O integrante mantém suas notas e campos antigos. A análise indica vantagens potenciais pelos tipos (STAB), sem presumir golpes aprendidos.
 
 ## Dados por jogo
 
-Em **Equipe** ou **Ferramentas → Pokédex**, selecione Emerald, FireRed, Platinum, HeartGold, Black, Black 2, X, Omega Ruby ou Ultra Sun e toque em **Baixar dados**. O primeiro pacote usa até 16,15 MB de tabelas comuns antes da compressão, mais uma pequena consulta da edição. O navegador monta apenas o jogo escolhido. Os demais reutilizam as tabelas. Há 386 a 807 fichas por jogo, equipes e reservas, níveis, golpes, evoluções, análise estratégica e encontros. Formas alternativas e condições especiais têm cobertura parcial. A disponibilidade por área não garante acesso naquele momento.
+Em **Equipe** ou **Ferramentas → Pokédex**, selecione Emerald, FireRed, Platinum, HeartGold, Black, Black 2, X, Omega Ruby ou Ultra Sun e toque em **Baixar dados deste jogo**. O primeiro pacote usa até 16,15 MB de tabelas comuns antes da compressão, mais uma pequena consulta da edição. O navegador monta apenas o jogo escolhido. Os demais reutilizam as tabelas. Há 386 a 807 fichas por jogo, equipes e reservas, níveis, golpes, evoluções, análise estratégica e encontros. Formas alternativas e condições especiais têm cobertura parcial. A disponibilidade por área não garante acesso naquele momento.
 
-É possível cancelar, retomar, atualizar e remover em **Ajustes → Recursos offline por jogo**. A retomada aproveita tabelas completas. Atualizar recompõe a revisão validada pelo aplicativo. Novas revisões dependem de nova validação. A remoção do último pacote, incluindo downloads parciais, libera as tabelas comuns. Exige navegador moderno com IndexedDB, módulos em Web Workers e contexto seguro.
+É possível cancelar, retomar, atualizar e remover em **Ajustes → Conteúdo disponível offline**. A retomada aproveita tabelas completas. Atualizar recompõe a revisão validada pelo aplicativo. Novas revisões dependem de nova validação. A remoção do último pacote, incluindo downloads parciais, libera as tabelas comuns. Exige navegador moderno com IndexedDB, módulos em Web Workers e contexto seguro. A estimativa soma os pacotes de conteúdo, contando cada tabela compartilhada uma vez. A interface e o espaço adicional do navegador ficam de fora.
 
 ## Instalação e uso offline
 
-Escolha **Instalar aplicativo** no navegador compatível ou **Compartilhar → Adicionar à Tela de Início** no Safari do iPhone ou iPad. A instalação inicial prepara a interface e Emerald. Abra Platinum com conexão ou baixe o guia em **Ajustes → Recursos offline por jogo**. Confira **Salvo offline** antes de desconectar. Remover um pacote mantém o progresso. Feche todas as abas e reabra o aplicativo para ativar uma atualização pronta.
+Escolha **Instalar aplicativo** no navegador compatível ou **Compartilhar → Adicionar à Tela de Início** no Safari do iPhone ou iPad. A instalação inicial prepara a interface e Emerald. Abra Platinum com conexão ou baixe o guia em **Ajustes → Conteúdo disponível offline**. Confira **Disponível offline** antes de desconectar. Remover um pacote mantém o progresso. Feche todas as abas e reabra o aplicativo para ativar uma atualização pronta.
 
 ## Privacidade
 

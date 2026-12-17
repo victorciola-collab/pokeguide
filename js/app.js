@@ -1,10 +1,11 @@
 import {connectPackages,refreshPanels,remote} from './packages.js'
-import {forgetDex,loadDex} from './dex.js'
+import {areaView} from './encounters.js'
+import {forgetDex} from './dex.js'
 import {packages,connectOffline} from './offline.js'
 let updateText='',build,dexEnabled=true
 import {toolView,connect,pages} from './tools.js'
-import {assert,initial,json,verifyGuide,matches,validateState,parseBackup,backup,write,checkGoal,isOpen,setOpen,visuals,start,jump} from './core.js'
-import {icon,esc,button,close,home,library,guideView,settings,chapters,enlarged} from './views.js'
+import {assert,initial,json,verifyGuide,matches,validateState,parseBackup,backup,write,checkGoal,setStage,visuals,start,jump} from './core.js'
+import {icon,esc,button,close,home,library,guideView,settings,chapters,enlarged,fold} from './views.js'
 const $=s=>document.querySelector(s), main=$('main'), dialog=$('dialog')
 const key='pokeguide:state:v1'
 let data=initial(),schema,guide,games,steps,version,screen='',blocked=false,stored=false,offline='Verificando disponibilidade offline…',timer,scrollTimer,restoring=false
@@ -68,6 +69,7 @@ function restore(){
 }
 function render(){
  const ctx=context()
+ main.classList.remove('full-matrix')
  document.documentElement.dataset.theme=ctx.theme
  $('#quick').innerHTML=button('theme',icon(ctx.theme==='dark'?'sun':'moon'),'plain','aria-label="Alternar tema"')
  $('nav').innerHTML=[['','house','Início'],['guide/'+active,'book-open','Guia'],dexEnabled?['team','library','Equipe']:['book','flag','Favoritos'],['tools','compass','Ferramentas'],['settings','settings','Ajustes']].map(([path,i,t])=>
@@ -79,31 +81,7 @@ function render(){
  if(screen==='settings')packages(games)
  refreshPanels()
  const area=main.querySelector('[data-area]')
- if(area&&remote){
-  const places=steps[index()].location.name.split(/ · | \/ | — /).flatMap(part=>
-   /^Routes? [\d, e]+$/.test(part)?part.match(/\d+/g).map(n=>'Route '+n):[part])
-  loadDex(active).then(d=>{
-   for(const place of new Set(places)){
-    const methods=new Map()
-    for(const p of d.list)for(const row of p.where){
-     const [location,method]=row.split(' · ')
-     if(location!==place)continue
-     if(!methods.has(method))methods.set(method,[])
-     methods.get(method).push(p.name)
-    }
-    if(!methods.size)continue
-    const title=document.createElement('h3')
-    title.textContent=place
-    area.append(title)
-    for(const [method,names] of methods){
-     const line=document.createElement('p')
-     line.textContent=method+' · '+names.join(', ')
-     area.append(line)
-    }
-   }
-   if(!area.childElementCount)area.textContent='Sem registro exato para esta área. Consulte as fichas da Pokédex.'
-  }).catch(()=>{area.textContent='Baixe o pacote da Pokédex para consultar os encontros.'})
- }
+ if(area)areaView(area,active,steps[index()])
  indicator()
  restore()
 }
@@ -122,7 +100,10 @@ async function route(){
  const token=++sequence
  remember()
  dialog.close()
- const [,page,game,id]=location.hash.split('/')
+ let [,page,game,id]=location.hash.split('/')
+ const legacy=page==='calc'
+ if(legacy)page='types'
+ main.classList.remove('full-matrix')
  screen=['library','settings',...pages].includes(page)?page:''
  const target=page==='guide'&&games.some(g=>g.id===game&&g.status==='available')?game:data.lastGame||'emerald'
  active=target
@@ -153,12 +134,29 @@ async function route(){
   return select(i<0?index():i)
  }
  render()
+ if(legacy){history.replaceState(null,'','#/types');$('#combination')?.scrollIntoView()}
  main.focus({preventScroll:true})
 }
 function modal(title,body){
+ dialog.classList.toggle('navigator',body.includes('id="chapterSearch"'))
  dialog.classList.toggle('viewer',body.startsWith('<div class="picture"'))
  dialog.innerHTML='<div class="split"><h2 id="heading">'+title+'</h2>'+close()+'</div>'+body
  if(!dialog.open)dialog.showModal()
+}
+function filterIndex(){
+ const term=fold($('#chapterSearch').value)
+ for(const section of dialog.querySelectorAll('.chapter')){
+  const heading=section.querySelector('summary').textContent
+  section.open=true
+  for(const row of section.querySelectorAll('.row'))row.hidden=!fold(heading+' '+row.textContent).includes(term)
+  section.hidden=!section.querySelector('.row:not([hidden])')
+ }
+ $('#indexEmpty').hidden=!!dialog.querySelector('.chapter:not([hidden])')
+}
+function centerIndex(){
+ $('#chapterSearch').value=''
+ filterIndex()
+ dialog.querySelector('[aria-current=step]')?.scrollIntoView({block:'center'})
 }
 function locate(){
  modal('Estou aqui',`<p>Busque por local ou número da etapa. Os resultados não mostram equipes nem instruções.</p>
@@ -168,12 +166,12 @@ function locate(){
  $('#search').focus()
 }
 function results(showAll=false){
- const term=$('#search').value.trim().toLowerCase()
+ const term=fold($('#search').value)
  if(!showAll&&!term&&data.settings.safe){
   $('#results').innerHTML='<p>Digite para localizar sua etapa ou escolha ver os nomes de todos os locais.</p>'+button('list-locations','Mostrar locais','soft')
   return
  }
- $('#results').innerHTML=steps.map((s,i)=>(/^\d+$/.test(term)?i+1===Number(term)||s.location.name.includes(term):s.location.name.toLowerCase().includes(term))?
+ $('#results').innerHTML=steps.map((s,i)=>(/^\d+$/.test(term)?i+1===Number(term)||s.location.name.includes(term):fold(s.location.name).includes(term))?
  button('pick',icon('map-pin')+esc(s.location.name)+'<span>Etapa '+(i+1)+'</span>','row','data-id="'+s.id+'"'):'').join('')||'<p>Nenhum local encontrado.</p>'
 }
 let pending
@@ -184,7 +182,7 @@ function confirmAction(title,text,label,fn,extra=''){
 function changeSetting(name){
  remember()
  if(name==='theme')data.settings.theme=data.settings.theme==='dark'?'light':'dark'
- else data.settings.safe=!data.settings.safe
+ else{data.settings.safe=!data.settings.safe;data.settings.spoilerChoice=true}
  save();render()
 }
 document.addEventListener('click',e=>{
@@ -195,7 +193,14 @@ document.addEventListener('click',e=>{
  switch(action){
  case 'openGame':location.hash='#/guide/'+id;break
  case 'continue':select(index());break
- case 'chapters':modal('Capítulos',chapters(context()));dialog.querySelector('details[open]')?.scrollIntoView({block:'nearest'});break
+ case 'chapters':modal('Índice',chapters(context()));centerIndex();break
+ case 'current':centerIndex();break
+ case 'finish':case 'undo':
+  remember()
+  setStage(p,steps[index()],action==='finish')
+  if(action==='finish'&&index()<steps.length-1)select(index()+1)
+  else{save();render()}
+  break
  case 'locate':locate();break
  case 'list-locations':results(true);break
  case 'close':dialog.close();break
@@ -252,10 +257,12 @@ document.addEventListener('click',e=>{
   });break
  }
 })
-document.addEventListener('input',e=>{if(e.target.id==='search')results()})
+document.addEventListener('input',e=>{if(e.target.id==='search')results();if(e.target.id==='chapterSearch')filterIndex()})
 main.addEventListener('change',async e=>{
  const el=e.target
- if(el.dataset.goal){
+ if(el.id==='starter'){
+  main.querySelectorAll('.matchup').forEach((row,i)=>row.hidden=el.value!==''&&+el.value!==i)
+ }else if(el.dataset.goal){
   remember()
   checkGoal(player(),el.dataset.goal)
   save();render()
@@ -272,11 +279,6 @@ main.addEventListener('change',async e=>{
   }catch(err){notice(err instanceof SyntaxError||err instanceof TypeError?'Arquivo JSON inválido.':err.message)}
  }
 })
-main.addEventListener('toggle',e=>{
- const el=e.target,id=el.dataset.detail
- if(!id||!el.isConnected||!isGuide())return
- if(el.open!==isOpen(player(),id)){setOpen(player(),id,el.open);save();remember()}
-},true)
 history.scrollRestoration='manual'
 addEventListener('scroll',()=>{clearTimeout(scrollTimer);scrollTimer=setTimeout(remember,120)},{passive:true})
 addEventListener('pagehide',remember)

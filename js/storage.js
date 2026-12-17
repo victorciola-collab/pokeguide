@@ -1,4 +1,4 @@
-import {expected,revision} from './data-source.js'
+import {expected,revision,tables} from './data-source.js'
 
 let connection
 export const sourceKey=revision+':'
@@ -39,4 +39,9 @@ export function removeGame(game){
    if(!req.result.some(k=>/^(game|pending):/.test(k)))s.clear()
   }
  },true)
+}
+export async function cachedRows(name){
+ const bytes=await read(sourceKey+name)
+ if(!bytes||await digest(bytes)!==tables[name][1])throw Error('integrity')
+ return new TextDecoder().decode(bytes).trim().split(/\r?\n/).slice(1)
 }

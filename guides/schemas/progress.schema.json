@@ -16,6 +16,7 @@
             "light"
           ]
         },
+        "spoilerChoice": {"type":"boolean"},
         "safe": {
           "type": "boolean"
         },

@@ -76,6 +76,15 @@
 !/tests/index.html
 !/tests/runner.js
 !/version.json
+!/guides/emerald/media/granite-floors.svg
+!/guides/emerald/media/cable.svg
+!/guides/emerald/media/return.svg
+!/guides/emerald/media/dive.svg
+!/guides/platinum/media/lake.svg
+!/guides/platinum/media/north.svg
+!/guides/platinum/media/warehouse.svg
+!/guides/platinum/media/road.svg
+!/js/encounters.js
 .recovery/
 .data-cache/
 .env*

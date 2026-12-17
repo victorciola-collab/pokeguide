@@ -3,7 +3,7 @@ const prefix='pokeguide:'+root+':'
 const params=new URL(self.location.href).searchParams
 const release=prefix+'build:'+params.get('build')+':release:'+params.get('v')+':'
 const shell=release+'shell'
-const files=['js/compile.js','js/data-source.js','js/download.js','js/storage.js','js/packages.js','index.html','manifest.json','version.json','css/app.css','js/app.js','js/offline.js','guides/sizes.json','js/core.js','js/views.js','js/analysis.js','js/dex.js','js/abilities.js','js/book.js','js/port.js','js/types.js','js/tools.js','css/tools.css','assets/icon-192.png','assets/icon-512.png','assets/icons.svg','assets/crystal.svg','assets/valley.svg','guides/catalog.json','guides/index.json',...['catalog','guide','progress'].map(n=>'guides/schemas/'+n+'.schema.json')]
+const files=['js/encounters.js','js/compile.js','js/data-source.js','js/download.js','js/storage.js','js/packages.js','index.html','manifest.json','version.json','css/app.css','js/app.js','js/offline.js','guides/sizes.json','js/core.js','js/views.js','js/analysis.js','js/dex.js','js/abilities.js','js/book.js','js/port.js','js/types.js','js/tools.js','css/tools.css','assets/icon-192.png','assets/icon-512.png','assets/icons.svg','assets/crystal.svg','assets/valley.svg','guides/catalog.json','guides/index.json',...['catalog','guide','progress'].map(n=>'guides/schemas/'+n+'.schema.json')]
 const local=path=>new URL(path,root).href
 const request=path=>new Request(local(path),{cache:'reload',redirect:'error',credentials:'omit',referrerPolicy:'no-referrer'})
 // Apenas o guia inicial acompanha a instalação. Os demais são baixados ao abrir.

@@ -1,4 +1,4 @@
-# PokéGuide 1.1.0
+# PokéGuide 1.2.1
 
 [Português](README.md) · [Contributing](CONTRIBUTING.md) · [Licensing](LICENSING.md)
 
@@ -11,18 +11,18 @@ Follow Pokémon Emerald or Platinum from the opening scene to the Hall of Fame. 
 ## Getting started
 
 1. Open the project over HTTPS. Choose Emerald or Platinum in the library. **Estou aqui** lets you jump to your location and optionally mark earlier required objectives complete. Optional goals stay unchanged.
-2. Check off goals, reopen details and enlarge diagrams. Spoiler protection starts enabled. Searches and manual reveals can show later locations.
-3. Use **Ferramentas → Favoritos e notas** for bookmarks and notes. **Ferramentas** includes the generation I–IX type chart, single and dual type calculator and Emerald3DS Beta 0.6.0 notes.
+2. Choose **Concluir e avançar** to finish a step, or browse without checking it off. Search the expanded **Índice** offline. Spoiler protection starts off, including after migration from 1.1.0. Select **Ocultar spoilers** to enable it. Your choice persists.
+3. Use **Ferramentas → Favoritos e notas** for bookmarks and notes. **Ferramentas** includes the generation I–IX type chart with an integrated dual-type calculator and Emerald3DS Beta 0.6.0 notes.
 
-The two main stories include 128 steps and 18 diagrams. Postgame and optional legendary quests are outside story completion. The calculator does not simulate abilities or weather. Optional data packs enable the Pokédex, team and reserves, level tracking, moves, evolutions, encounters and analysis. Alternate forms and special conditions have partial coverage.
+The two main stories include 128 steps and 26 diagrams. Postgame and optional legendary quests are outside story completion. The calculator does not simulate abilities or weather. Optional data packs enable the Pokédex, team and reserves, level tracking, moves, evolutions, encounters and analysis. Confirm evolution in the team profile to preserve member notes and legacy fields. Analysis uses potential same-type attacks (STAB) and does not assume known moves. Alternate forms and special conditions have partial coverage.
 
 ## Game data
 
-Choose **Equipe** or **Ferramentas → Pokédex**, select Emerald, FireRed, Platinum, HeartGold, Black, Black 2, X, Omega Ruby or Ultra Sun and tap **Baixar dados**. The first download uses 16.15 MB of shared tables before compression plus a small version lookup. Only the chosen game is built. Additional games reuse the tables. Manage downloads in **Ajustes → Recursos offline por jogo**. Resume reuses verified tables. Updates rebuild the reviewed revision. Removing the last installed or partial package frees the shared cache. Requires a modern secure browser with IndexedDB and module workers.
+Choose **Equipe** or **Ferramentas → Pokédex**, select Emerald, FireRed, Platinum, HeartGold, Black, Black 2, X, Omega Ruby or Ultra Sun and tap **Baixar dados deste jogo**. The first download uses 16.15 MB of shared tables before compression plus a small version lookup. Only the chosen game is built. Additional games reuse the tables. Manage downloads in **Ajustes → Conteúdo disponível offline**. Resume reuses verified tables. Updates rebuild the reviewed revision. Removing the last installed or partial package frees the shared cache. Requires a modern secure browser with IndexedDB and module workers. The content estimate counts shared tables once and excludes the app shell and browser overhead.
 
 ## Installation and offline use
 
-Choose **Install app** in a supported browser or **Share → Add to Home Screen** in Safari on iOS. The initial installation prepares the interface and Emerald. Open Platinum online or download it in **Ajustes → Recursos offline por jogo**. Check for **Salvo offline** before disconnecting. Removing a pack keeps progress. Close all tabs and reopen the app to activate a pending update.
+Choose **Install app** in a supported browser or **Share → Add to Home Screen** in Safari on iOS. The initial installation prepares the interface and Emerald. Open Platinum online or download it in **Ajustes → Conteúdo disponível offline**. Check for **Disponível offline** before disconnecting. Removing a pack keeps progress. Close all tabs and reopen the app to activate a pending update.
 
 ## Privacy
 

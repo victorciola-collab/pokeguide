@@ -15,7 +15,7 @@ test('Catálogo e nove jogos',()=>assert(matches(cat,cs)&&cat.games.length===9&&
 test('Guia válido',()=>verifyGuide(guide,gs))
 test('Objetivo duplicado',()=>{const g=structuredClone(guide);g.chapters.push({...g.chapters[0],id:'copy'});rejects(()=>verifyGuide(g,gs))})
 test('Dados incompletos',()=>rejects(()=>validateState({},ps)))
-test('Sem spoilers por padrão',()=>assert(state.settings.safe&&!visible(steps[1],p,true)&&visible(steps[1],p,false)))
+test('Consulta livre por padrão',()=>assert(!state.settings.safe&&!visible(steps[1],p,true)&&visible(steps[1],p,false)))
 test('Revelar localização',()=>{p.revealed.push(steps[1].id);assert(visible(steps[1],p,true))})
 test('Marcar e desmarcar',()=>{toggle(p.completed,'clock');assert(progress(steps,p).done===1);toggle(p.completed,'clock');assert(!progress(steps,p).done)})
 test('Opcional não soma',()=>{toggle(p.completed,'pc');assert(progress(steps,p).percent===0)})
@@ -31,10 +31,10 @@ test('Reordenação preserva objetivos',()=>assert(progress([...steps].reverse()
 test('Mudança de etapa limpa posição',()=>{jump(p,steps,0);assert(!p.position.y&&p.completed.includes('clock'))})
 const {checkGoal,isOpen,setOpen,visuals}=await import('../js/core.js')
 const {media}=await import('../js/views.js')
-test('Pendentes abrem, concluídos fecham e desmarcar reabre',()=>{
+test('A conclusão mantém os detalhes abertos',()=>{
  const q=start('emerald',steps[0].id)
  assert(isOpen(q,'clock'))
- checkGoal(q,'clock');assert(!isOpen(q,'clock'))
+ checkGoal(q,'clock');assert(isOpen(q,'clock'))
  checkGoal(q,'clock');assert(isOpen(q,'clock'))
 })
 test('Escolhas manuais sobrevivem à navegação e ao backup',()=>{
@@ -178,10 +178,28 @@ test('Ativos, reserva e backup',()=>{
  for(let i=0;i<7;i++)addMember(r,em.list[i])
  assert(active(r).length===6&&r.members[6].reserve&&parseBackup(backup(a),ps,guides).rosters[0].members.length===7)
 })
+const {evolve,family}=await import('../js/dex.js')
+test('Linha evolutiva mantém ancestrais, ramos e requisitos da edição',()=>{
+ const middle=family(em,em.list[1]),branches=family(em,em.list[132])
+ assert(middle.includes('Bulbasaur')&&middle.includes('Ivysaur</strong>')&&middle.includes('Venusaur')&&middle.includes('Nv. 32'))
+ assert(['Vaporeon','Jolteon','Flareon','Espeon','Umbreon','Water Stone','amizade'].every(n=>branches.includes(n))&&!branches.includes('Leafeon'))
+ assert(family(pt,pt.list[132]).includes('Leafeon')&&family(em,em.list[63]).includes('Troca'))
+})
+test('Evolução mantém Ability disponível mesmo ao mudar de posição',()=>{
+ const m={species:1,ability:'A',level:30,nature:'Hardy',uid:'sample'}
+ evolve({list:[{abilities:['A'],evo:[{to:2}]},{abilities:['B','A']}]},m,2)
+ assert(m.ability==='A'&&m.level===30&&m.uid==='sample'&&m.nature==='Hardy')
+})
+test('Evolução preserva integrante, reserva e dados legados',()=>{
+ const m={species:252,level:16,ability:'Overgrow',uid:'antigo',reserve:true,nature:'Hardy',nickname:'Teste',moves:[71],item:'Potion'}
+ const before=JSON.stringify({...m,species:253})
+ evolve(em,m,253);assert(JSON.stringify(m)===before)
+ rejects(()=>evolve(em,m,1))
+})
 const {evaluate}=await import('../js/analysis.js')
 test('Cobertura ofensiva, reservas e categorias',()=>{
  const a=evaluate(em,[{species:260,moves:[89,57,45]},{species:257,moves:[],reserve:true}])
- assert(a.stats.length===1&&a.stats[0].physical===1&&a.stats[0].special===1)
+ assert(a.stats.length===1&&JSON.stringify(a.rows)===JSON.stringify(evaluate(em,[{species:260,moves:[]},{species:257,reserve:true}]).rows))
  assert(a.rows.find(r=>r.t==='Electric').immune.length===1&&a.rows.find(r=>r.t==='Fire').offense.length===1)
  assert(em.moves[44][2]===3&&pt.moves[44][2]===2)
 })
@@ -288,5 +306,57 @@ test('Rejeição de pacote adulterado do mesmo tamanho',()=>assert(integrity==='
 let options
 await request('test',2,async(_,o)=>{options=o;return new Response('ok')})
 test('Consultas sem credenciais, referenciador, corpo ou redirecionamento',()=>assert(options.credentials==='omit'&&options.referrerPolicy==='no-referrer'&&options.redirect==='error'&&!options.body))
+const {setStage,complete}=await import('../js/core.js')
+test('Conclusão por etapa mantém opcionais e aceita progresso parcial',()=>{
+ const q=start('emerald',steps[0].id)
+ q.completed=['clock']
+ assert(!complete(steps[0],q))
+ setStage(q,steps[0],true)
+ assert(complete(steps[0],q)&&q.completed.length===3&&!q.completed.includes('pc'))
+ checkGoal(q,'pc');setStage(q,steps[0],false)
+ assert(q.completed.join()==='pc')
+})
+test('Preferência explícita de spoilers sobrevive ao backup',()=>{
+ const a=initial();a.settings.safe=true
+ assert(parseBackup(backup(a),ps,guides).settings.safe)
+ delete a.settings.spoilerChoice
+ assert(!parseBackup(backup(a),ps,guides).settings.safe)
+})
+test('Chegada, saída e somente opcionais com checkbox nas 128 etapas',()=>{
+ for(const g of [guide,sinnoh]){
+  const list=g.chapters.flatMap((c,chapter)=>c.steps.map(s=>({...s,chapter})))
+  for(const [index,s] of list.entries()){
+   const html=guideView({guide:g,steps:list,p:start(g.gameId,s.id),index,safe:false})
+   assert(s.description.length>20&&s.departure.length>20&&html.includes('data-action="finish"'))
+   assert((html.match(/data-goal=/g)||[]).length===s.objectives.filter(o=>!o.required).length)
+  }
+ }
+})
+const {encounterTable}=await import('../js/encounters.js')
+const {contentBytes}=await import('../js/packages.js')
+const {sourceKey}=await import('../js/storage.js')
+test('Tabela de encontros preserva varas, condições, níveis e destino',()=>{
+ const methods=['Surf','Super Rod','Old Rod','Good Rod','Honey Tree','A pé']
+ const fake={game:'emerald',list:[{id:1,name:'Exemplo',types:['Water'],where:methods.map(m=>'Teste · '+m)}]}
+ const html=encounterTable(fake,{},['Teste'],new Map([['1|Teste · Surf',new Set(['10–12','18'])]]))
+ assert((html.match(/Teste/g)||[]).length===1&&methods.every(m=>html.includes(m))&&html.includes('10–12, 18')&&html.includes('Condicional'))
+ assert(html.indexOf('A pé')<html.indexOf('Surf')&&html.includes('#/dex/emerald/1')&&html.includes('rowspan="6"'))
+})
+test('Uma cópia de cada tabela compartilhada por instalação',()=>{
+ const key=sourceKey+'moves'
+ assert(contentBytes(100,[key,key,'game:emerald','pending:x','game:platinum'])===100+tables.moves[0]+expected.emerald[0]+expected.platinum[0])
+})
+test('Saída antes dos complementos e alternativas das Routes 110 e 119',()=>{
+ const list=guide.chapters.flatMap((c,chapter)=>c.steps.map(s=>({...s,chapter})))
+ for(const id of ['route-110','rival-119']){
+  const index=list.findIndex(s=>s.id===id),step=list[index]
+  const html=guideView({guide,steps:list,p:start('emerald',id),index,safe:false})
+  assert(!html.includes('Como seguir')&&html.indexOf(step.departure)>=0&&html.indexOf(step.departure)<html.indexOf('Batalhas'))
+  for(const b of step.battles){
+   for(const name of step.battles.flatMap(a=>a.members.map(m=>m.split(' · ')[0])))if(b.strategy.includes(name))assert(b.members.some(m=>m.startsWith(name+' · ')))
+  }
+ }
+ assert(factor(3,'Electric',['Water','Flying'])===4&&factor(3,'Grass',['Water','Ground'])===4&&factor(3,'Flying',['Fire','Fighting'])===2&&factor(3,'Fire',['Water','Grass'])===1)
+})
 log.textContent+=count+' passaram, '+failed+' falharam'
 document.body.dataset.result=failed?'erro':'ok'

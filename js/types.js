@@ -48,7 +48,7 @@ export function generationSelect(g){
 export function matrix(g,defense){
  const ts=available(g)
  const fmtCell=(a,b)=>{const n=factor(g,a,[b]);return '<td><button class="m'+n*2+'" aria-label="'+a+' contra '+b+' · '+fmt(n)+'">'+fmt(n)+'</button></td>'}
- return '<h1>Tabela de Tipos</h1>'+generationSelect(g)+'<button class="soft" id="perspective">Linhas de '+(defense?'defesa':'ataque')+' ⇄</button><p>2× eficaz · 1× neutro · 0,5× resistência · 0× imune</p><div role="status" id="match">Toque em uma célula para comparar.</div><div class="matrix panel"><table><thead><tr><th>'+(defense?'Defesa':'Ataque')+' ↓</th>'+ts.map(t=>'<th scope="col">'+badge(t)+'</th>').join('')+'</tr></thead><tbody>'+ts.map(t=>'<tr><th scope="row">'+badge(t)+'</th>'+ts.map(d=>defense?fmtCell(d,t):fmtCell(t,d)).join('')+'</tr>').join('')+'</tbody></table></div><p>Regras básicas dos tipos permanentes da série principal. Stellar é uma mecânica de Terastal, sem tipo defensivo permanente.</p>'
+ return '<div class="chart"><h1>Tabela de Tipos</h1>'+generationSelect(g)+'<button class="soft" id="perspective">Linhas de '+(defense?'defesa':'ataque')+' ⇄</button> <button class="soft" id="fullChart" aria-pressed="false">Tela cheia</button> <a class="green" href="#combination" id="toCombo">Combinar tipos ↓</a><p>2× eficaz · 1× neutro · 0,5× resistência · 0× imune</p><div role="status" id="match">Toque em uma célula para comparar.</div><div class="matrix panel"><table><thead><tr><th>'+(defense?'Defesa':'Ataque')+' ↓</th>'+ts.map(t=>'<th scope="col" title="'+t+'" aria-label="'+t+'"><span class="type" style="--tone:#'+colors[types.indexOf(t)]+'">'+t.slice(0,3)+'</span>'+'</th>').join('')+'</tr></thead><tbody>'+ts.map(t=>'<tr><th scope="row">'+badge(t)+'</th>'+ts.map(d=>defense?fmtCell(d,t):fmtCell(t,d)).join('')+'</tr>').join('')+'</tbody></table></div><p>Regras básicas dos tipos permanentes da série principal. Stellar é uma mecânica de Terastal, sem tipo defensivo permanente.</p></div>'
 }
 export function highlight(el){
  const table=el.closest('table')
@@ -65,7 +65,10 @@ export function groups(g,ts){
 }
 export function weaknesses(g,ts){
  const map=groups(g,ts)
- return '<p>Somente tipos. Abilities, golpes especiais e efeitos de campo podem alterar o resultado.</p>'+[4,2,1,.5,.25,0].map(n=>'<section class="panel note"><strong>'+fmt(n)+' · '+(n>1?'Fraqueza':n===1?'Neutro':n?'Resistência':'Imunidade')+'</strong><div class="chips">'+(map[n].map(badge).join('')||'Nenhum')+'</div></section>').join('')
+ const line=n=>'<div class="relation"><b>'+fmt(n)+' '+(n>1?'Fraqueza':n===1?'Neutro':n?'Resiste':'Imune')+'</b><div class="chips">'+map[n].map(badge).join('')+'</div></div>'
+ return [4,2,.5,.25,0].filter(n=>map[n].length).map(line).join('')+
+ (map[1].length?'<details><summary>Tipos neutros · '+map[1].length+'</summary>'+line(1)+'</details>':'')+
+ '<small>Somente tipos. Abilities e efeitos de campo podem modificar o resultado.</small>'
 }
 export function typeSelect(key,ts,current,empty=''){
  return '<select id="'+key+'">'+(empty?'<option value="">'+empty+'</option>':'')+ts.map(t=>'<option '+(current===t?'selected':'')+'>'+t+'</option>').join('')+'</select>'
@@ -74,5 +77,5 @@ export function calculator(g,pair){
  const ts=available(g)
  if(!ts.includes(pair[0]))pair[0]='Water'
  if(!ts.includes(pair[1])||pair[1]===pair[0])pair[1]=''
- return '<div class="reader"><h1>Calculadora de fraquezas</h1>'+generationSelect(g)+'<div class="chips"><label>Tipo 1 '+typeSelect('first',ts,pair[0])+'</label><label>Tipo 2 '+typeSelect('second',ts.filter(t=>t!==pair[0]),pair[1],'Nenhum')+'</label></div>'+weaknesses(g,pair.filter(Boolean))+'</div>'
+ return '<div id="combination" class="section"><h2>Combinar tipos</h2><div class="chips"><label>Tipo principal '+typeSelect('first',ts,pair[0])+'</label><label>Tipo secundário '+typeSelect('second',ts.filter(t=>t!==pair[0]),pair[1],'Nenhum')+'</label></div>'+weaknesses(g,pair.filter(Boolean))+'</div>'
 }

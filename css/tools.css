@@ -22,14 +22,20 @@ select,input:not([type=checkbox]),textarea{font:inherit;max-width:100%;min-width
 .edit label{display:grid;gap:5px;min-width:0;font-size:14px}
 .edit select,.edit input{width:100%}
 #dexGame{max-width:76%}
-#species .row{justify-content:space-between;content-visibility:auto;contain-intrinsic-size:auto 64px;padding-inline:2px}
-#species .type{font-size:11px;padding:3px 5px}
+#species{display:grid;column-gap:24px}
+.species-row{display:grid;grid-template-columns:36px minmax(0,1fr) minmax(0,1.15fr);gap:5px;justify-content:start;border-bottom:1px solid var(--line);border-radius:0;text-align:left;content-visibility:auto;contain-intrinsic-size:auto 48px;min-height:48px;font-size:14px;padding:4px 0}
+.species-row:hover{background:var(--raised)}
+.species-types{display:flex;gap:3px;flex-wrap:wrap}
+:is(a,button,.row) .type{color:#101a23;margin-left:0}
+@media(min-width:780px){#species{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:490px){.species-row{grid-template-columns:44px minmax(100px,145px) 1fr}}
+#species .type{font-size:12px;padding:3px 5px}
 .statbox{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:12px;font-size:14px}
 .statbox svg{width:100%;height:auto;max-width:210px}
 .slot{padding:12px 16px;margin:12px 0}.slot>a{width:100%;justify-content:space-between}
 #dexBody .soft{font-size:14px;min-height:44px}
 #dexBody h2{margin:8px 0}
-@media(max-width:420px){#species .type b{display:none}#species .row{font-size:14px}}
+@media(max-width:420px){#species .type b{display:none}.species-row{font-size:13px}}
 
 .bookmark{color:var(--muted);padding:6px 10px;background:var(--raised);max-width:100%;overflow-wrap:anywhere}.bookmark[aria-pressed=true]{color:var(--green)}textarea{width:100%}#manualFav{display:flex;gap:10px;flex-wrap:wrap;align-items:end}#manualFav label{display:grid}
 
@@ -37,4 +43,60 @@ select,input:not([type=checkbox]),textarea{font:inherit;max-width:100%;min-width
 .package small{display:block;color:var(--muted)}
 #packages .panel{padding:12px;margin:10px 0}
 #packages button{min-height:44px}
+.consult{max-width:1050px}
+.consult h3,.wild h3{font-size:16px}
+.consult small,.passage small,#combination small{display:block;color:var(--muted);line-height:1.45}
+.columns,.threats{display:grid;gap:8px 22px;margin:12px 0}
+.columns>*{min-width:0}
+.statbox{grid-template-columns:minmax(88px,134px) 1fr;gap:12px;padding:8px 12px}
+.statbox .split{line-height:1.4}
+.consult .edit{grid-template-columns:1fr 1fr;gap:6px}
+.consult .edit label:last-child{grid-column:1/-1}
+.consult .edit label:first-child:last-of-type{grid-column:auto}
+#dexBody{overflow-wrap:anywhere}
+#dexBody .split{flex-wrap:wrap}
+#dexBody .edit{margin-top:6px}
+.relation,.threats section{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;border-bottom:1px solid var(--line);padding:6px 0;font-size:14px}
+.relation .chips{margin:0;gap:4px}
+.threats section{display:grid;grid-template-columns:88px 1fr;justify-items:start}
+.learn{width:100%;border-collapse:collapse;text-align:left;font-size:13px;line-height:1.35}
+.learn th,.learn td{border-bottom:1px solid var(--line);padding:6px 3px}
+.learn th{color:var(--muted)}
+.learn .type{font-size:12px;padding:2px 5px}
+.learn .soon{background:color-mix(in srgb,var(--green) 13%,transparent);font-weight:700}
+@media(max-width:420px){.learn .type b,.wild .type b{display:none}.learn td:nth-child(2){max-width:30vw}.learn th,.learn td{padding:6px 2px}}
+@media(min-width:640px){.consult .edit{grid-template-columns:repeat(3,minmax(0,1fr))}.consult .edit label:last-child{grid-column:auto}.columns,.threats{grid-template-columns:repeat(2,minmax(0,1fr))}.slot{display:flex;align-items:center;justify-content:space-between;gap:8px}.slot>a{width:auto}.slot .chips{margin:0}}
+main:has(.chart){width:100%;max-width:1560px;padding-inline:clamp(10px,2vw,32px)}
+.chart p{font-size:14px;margin:6px 0}
+.chart label{flex-wrap:wrap}
+.matrix{max-height:66dvh;border-radius:12px}
+.matrix th{padding:3px}
+.matrix .type{font-size:12px;padding:3px 4px;gap:3px}
+.matrix tbody th{text-align:left}
+.matrix button{min-height:38px;min-width:44px;font-size:13px;padding:0}
+.matrix td.lit:has(button:focus){outline:2px solid var(--green)}
+body:has(.full-matrix){overflow:hidden}
+main.full-matrix .chart{position:fixed;inset:0;background:var(--bg);z-index:50;padding:8px;display:flex;flex-direction:column;align-items:start}
+.full-matrix .chart>:not(.matrix,#match,#fullChart,#perspective){display:none}
+.full-matrix #fullChart{position:absolute;top:8px;right:8px}
+.full-matrix .matrix{max-height:none;align-self:stretch;min-height:0;flex:1}
+.full-matrix #match{margin:4px;font-size:14px}
+@media(min-width:1150px){.matrix{max-height:none}.matrix button{min-height:30px;min-width:39px}.matrix thead .type{min-width:34px;justify-content:center}.chart>label{display:inline-flex;gap:8px}.chart>label+p{display:inline;margin-inline:16px}}
+.consult .edit.dex-filters{grid-template-columns:1.25fr 1fr;align-items:start;gap:12px;max-width:680px}
+.consult .dex-filters label:last-child{grid-column:auto}
+.dex-filters input,.dex-filters select,.member-fields input,.member-fields select{height:46px}
+.dex-filters input[type=search],.dex-filters select{margin:0}
+.member-fields label,.dex-filters label{align-content:start}
+.family ul{padding:0;margin:0;list-style:none}
+.family li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;font-size:14px}
+.family strong{background:var(--green);color:var(--bg);border-radius:8px;padding:5px 8px}
+.family span{color:var(--muted)}
+.family a{text-decoration:underline;text-underline-offset:3px}
+@media(min-width:760px){.member-stats{grid-template-columns:minmax(275px,2fr) 3fr}.member-stats .statbox{grid-template-columns:1fr 1fr}}
+#packages small{display:block;color:var(--muted);margin:4px 0}
+#packages [data-package]{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+#packages [data-package] summary{color:var(--green);text-align:left}
+#packages [data-package] p{margin:5px 0}
+#packages .package span{flex:1;min-width:140px}
+#packages .package button{flex-shrink:0}
 

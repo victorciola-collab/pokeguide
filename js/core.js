@@ -50,7 +50,7 @@ export function verifyGuide(g,schema){
   }
 }
 export function initial(){
-  return {schemaVersion:1,settings:{theme:'dark',safe:true},lastGame:'',games:[]}
+  return {schemaVersion:1,settings:{theme:'dark',safe:false,spoilerChoice:true},lastGame:'',games:[]}
 }
 export const emptyPosition=()=>({anchor:'',offset:0,y:0})
 export function start(gameId,step){
@@ -90,6 +90,11 @@ export function parseBackup(raw,schema,guides){
   assert(backup&&Object.keys(backup).length===4&&typeof backup.exportedAt==='string'&&Number.isFinite(Date.parse(backup.exportedAt)))
   assert(backup.format==='pokeguide' && backup.version===1 && typeof backup.exportedAt==='string')
   const state=validateState(backup.data,schema)
+  // A versão antiga não distinguia o padrão ligado de uma escolha manual.
+  if(!state.settings.spoilerChoice){
+    state.settings.safe=false
+    state.settings.spoilerChoice=true
+  }
   for(const b of state.books||[]){
     const known=new Set(guides.get(b.game)?.map(s=>s.id))
     for(const f of b.favorites){
@@ -123,16 +128,19 @@ export function toggle(list,id){
   else list.splice(i,1)
 }
 export function isOpen(p,id){
-  return p.expanded.includes(id)||(!p.completed.includes(id)&&!p.collapsed?.includes(id))
+  return !p.collapsed?.includes(id)
 }
 export function setOpen(p,id,open){
   p.expanded=p.expanded.filter(k=>k!==id)
   p.collapsed=(p.collapsed||[]).filter(k=>k!==id)
-  if(open!==!p.completed.includes(id)) (open?p.expanded:p.collapsed).push(id)
+  if(!open)p.collapsed.push(id)
 }
 export function checkGoal(p,id){
   toggle(p.completed,id)
-  setOpen(p,id,!p.completed.includes(id))
+}
+export const complete=(s,p)=>s.objectives.every(o=>!o.required||p.completed.includes(o.id))
+export function setStage(p,s,done){
+  for(const o of s.objectives)if(o.required&&p.completed.includes(o.id)!==done)checkGoal(p,o.id)
 }
 export function jump(p,steps,index,complete=false){
   if(complete){
